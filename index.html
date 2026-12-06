@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goutham & Jasmine | Wedding Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fffafa;
+            --pink-light: #fdf2f4;
+            --pink-accent: #d48c98;
+            --pink-dark: #a65c68;
+            --text-dark: #2c2526;
+            --text-muted: #66585a;
+            --gold: #b5945b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Cover Overlay */
+        #cover-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #ffffff 0%, #fceef1 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #cover-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .cover-logo {
+            max-width: 280px;
+            width: 80%;
+            margin-bottom: 25px;
+            mix-blend-mode: multiply;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .open-btn {
+            background: linear-gradient(45deg, var(--pink-dark), var(--pink-accent));
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(166, 92, 104, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 14px 30px rgba(166, 92, 104, 0.4);
+        }
+
+        /* Music Control */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--pink-dark);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(212, 140, 152, 0.12);
+            margin-bottom: 30px;
+            border: 1px solid #f7e1e5;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--pink-dark);
+            margin-bottom: 10px;
+        }
+
+        .couple-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .couple-names span {
+            display: block;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--pink-accent);
+            font-weight: 400;
+            margin: 5px 0;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 16px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .time-box {
+            background: var(--pink-light);
+            padding: 12px 18px;
+            border-radius: 12px;
+            min-width: 75px;
+            border: 1px solid #f3d5db;
+        }
+
+        .time-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--pink-dark);
+        }
+
+        .time-box p {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* Invitation Details Card */
+        .card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(212, 140, 152, 0.12);
+            margin-bottom: 30px;
+            border: 1px solid #f7e1e5;
+        }
+
+        .script-we {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--pink-dark);
+            margin: 10px 0;
+        }
+
+        .parents-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .address {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            width: 80px;
+            height: 1px;
+            background: var(--pink-accent);
+            margin: 25px auto;
+        }
+
+        .event-box {
+            background: var(--pink-light);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .event-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+        }
+
+        .event-time {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 5px 0 15px;
+        }
+
+        .venue-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .map-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 24px;
+            background: var(--pink-dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: background 0.3s ease;
+        }
+
+        .map-btn:hover {
+            background: #8a4652;
+        }
+
+        /* Gallery */
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            text-align: center;
+            color: var(--pink-dark);
+            margin-bottom: 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(166, 92, 104, 0.25);
+        }
+
+        /* Footer & RSVP */
+        .rsvp-links a {
+            color: var(--pink-dark);
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 8px;
+        }
+
+        .compliments {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed #e6c5cb;
+            font-size: 0.9rem;
+        }
+
+        .compliments span {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.4rem;
+            color: var(--pink-dark);
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .couple-names { font-size: 2.2rem; }
+            .countdown { gap: 8px; }
+            .time-box { min-width: 65px; padding: 10px 8px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-grid img { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="music-toggle" title="Play/Pause Music">🎵</button>
+
+    <!-- Front Cover Overlay -->
+    <div id="cover-overlay">
+        <img src="logo.jpg" alt="Goutham weds Jasmine" class="cover-logo">
+        <button class="open-btn" id="open-invitation">✨ View Invitation ✨</button>
+    </div>
+
+    <!-- Main Invitation Content -->
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <p class="subtitle">Wedding Invitation</p>
+            <h1 class="couple-names">
+                GOUTHAM KRISHNA
+                <span>&amp;</span>
+                JASMINE VARGHESE
+            </h1>
+            <img src="couple.jpg" alt="Goutham and Jasmine" class="hero-img">
+            
+            <!-- Countdown -->
+            <div class="countdown" id="countdown">
+                <div class="time-box"><h3 id="days">00</h3><p>Days</p></div>
+                <div class="time-box"><h3 id="hours">00</h3><p>Hours</p></div>
+                <div class="time-box"><h3 id="minutes">00</h3><p>Mins</p></div>
+                <div class="time-box"><h3 id="seconds">00</h3><p>Secs</p></div>
+            </div>
+        </section>
+
+        <!-- Details Section -->
+        <section class="card">
+            <p>With immense joy and heartfelt happiness,</p>
+            <div class="script-we">We,</div>
+            <p class="parents-name">Radhakrishnan P. A. &amp; Ajitha V. P.</p>
+            <p class="address">Peramarath House, South Nada Road, Irinjalakuda</p>
+
+            <p>cordially invite you and your family to grace the wedding ceremony of our beloved younger son</p>
+
+            <div class="divider"></div>
+
+            <h2 class="parents-name" style="font-size: 1.8rem;">GOUTHAM KRISHNA</h2>
+            <p style="font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: var(--pink-accent);">&amp;</p>
+            <h2 class="parents-name" style="font-size: 1.8rem;">JASMINE VARGHESE</h2>
+            <p class="address" style="margin-top: 8px;">
+                D/o M. O. Varghese &amp; Lousy Varghese<br>
+                Manavalan House, Meloor P. O., Chalakudy
+            </p>
+
+            <div class="event-box">
+                <p class="event-date">WEDNESDAY, 30 DECEMBER 2026</p>
+                <p class="event-time">5:30 PM to 8:30 PM</p>
+                <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);">At</p>
+                <h3 class="venue-name">MAS CONVENTION CENTRE</h3>
+                <p class="address" style="margin-bottom: 5px;">Nadavarambu, Irinjalakuda</p>
+                <a href="https://maps.google.com/?q=MAS+Convention+Centre+Nadavarambu+Irinjalakuda" target="_blank" class="map-btn">📍 View Location on Map</a>
+            </div>
+
+            <p style="font-size: 0.95rem; margin-bottom: 10px;">
+                Your gracious presence and blessings will make this joyous occasion even more memorable for us.
+            </p>
+            <p style="font-size: 0.95rem; margin-bottom: 25px;">
+                We look forward to celebrating this special day with you and your family.
+            </p>
+
+            <p style="font-style: italic; color: var(--text-muted);">With warm regards and affection,</p>
+            <p class="parents-name" style="margin-bottom: 12px;">Radhakrishnan P. A. &amp; Ajitha V. P.</p>
+
+            <div class="rsvp-links">
+                <strong>RSVP:</strong> 
+                <a href="tel:9447436308">9447436308</a> | 
+                <a href="tel:9400556766">9400556766</a>
+            </div>
+
+            <div class="compliments">
+                <span>With best compliments from</span>
+                <strong>JITHU KRISHNA &amp; MEGHA</strong>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section class="card">
+            <h2 class="section-title">Cherished Moments</h2>
+            <div class="gallery-grid">
+                <img src="photo1.jpg" alt="Gallery Photo 1">
+                <img src="photo2.jpg" alt="Gallery Photo 2">
+                <img src="photo3.jpg" alt="Gallery Photo 3">
+                <img src="photo4.jpg" alt="Gallery Photo 4">
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Music & Overlay Handling
+        const overlay = document.getElementById('cover-overlay');
+        const openBtn = document.getElementById('open-invitation');
+        const music = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+        let isPlaying = false;
+
+        openBtn.addEventListener('click', () => {
+            overlay.classList.add('hidden');
+            music.play().then(() => {
+                isPlaying = true;
+                musicToggle.textContent = '🔊';
+            }).catch(err => {
+                console.log("Audio autoplay prevented:", err);
+            });
+        });
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicToggle.textContent = '🔇';
+            } else {
+                music.play();
+                musicToggle.textContent = '🔊';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Countdown Timer to Dec 30, 2026 5:30 PM
+        const weddingDate = new Date("December 30, 2026 17:30:00").getTime();
+
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "<p style='font-weight:600; color:var(--pink-dark);'>Happily Married!</p>";
+                return;
+            }
+
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
