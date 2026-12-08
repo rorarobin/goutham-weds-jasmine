@@ -68,7 +68,7 @@
             align-items: center;
             justify-content: flex-end;
             text-align: center;
-            padding: 24px 20px 65px;
+            padding: 24px 16px 65px;
             overflow: hidden;
             transition: opacity 0.9s ease, visibility 0.9s ease;
         }
@@ -125,16 +125,17 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            max-width: 500px;
+            width: 100%;
+            max-width: 540px;
         }
 
-        /* Transparent White Malayalam PNG Logo */
+        /* Larger, Balanced Golden Malayalam PNG Logo */
         .cover-logo {
-            max-width: 260px;
-            width: 72%;
+            width: 86%;
+            max-width: 340px;
             height: auto;
-            margin-bottom: 20px;
-            filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.55));
+            margin-bottom: 24px;
+            filter: drop-shadow(0 5px 16px rgba(0, 0, 0, 0.6));
             animation: float 3s ease-in-out infinite;
         }
 
@@ -470,7 +471,7 @@
         }
 
         @media (max-width: 600px) {
-            .cover-logo { max-width: 220px; }
+            .cover-logo { width: 86%; max-width: 290px; }
             .person-title { font-size: 1.5rem; }
             .countdown { gap: 8px; }
             .time-box { min-width: 64px; padding: 10px 8px; }
@@ -490,7 +491,7 @@
 
     <button class="music-btn" id="music-toggle" title="Play/Pause Music">🎵</button>
 
-    <!-- 1. Full-Screen Cover Overlay (Transparent White logo.png) -->
+    <!-- 1. Full-Screen Cover Overlay (Golden logo.png) -->
     <div id="cover-overlay" class="hero-photo-bg">
         <div class="cover-content">
             <img src="logo.png" alt="ഗൗതം & ജാസ്മിൻ" class="cover-logo">
