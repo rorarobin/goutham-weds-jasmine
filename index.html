@@ -58,6 +58,26 @@
             background-repeat: no-repeat;
         }
 
+        /* Lightweight Golden Flash Transition Overlay */
+        #flash-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            background: radial-gradient(circle, rgba(255, 248, 225, 0.92) 0%, rgba(235, 198, 115, 0.78) 100%);
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.45s ease-out, visibility 0.45s ease-out;
+        }
+
+        #flash-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.14s ease-in;
+        }
+
         /* 1. Front Cover Overlay */
         #cover-overlay {
             position: fixed;
@@ -72,7 +92,7 @@
             text-align: center;
             padding: 24px 16px 80px;
             overflow: hidden;
-            transition: opacity 0.9s ease, visibility 0.9s ease;
+            transition: opacity 0.75s ease, visibility 0.75s ease;
         }
 
         #cover-overlay::before {
@@ -94,7 +114,18 @@
             pointer-events: none;
         }
 
-        /* Golden Falling Petals (Cover Screen Only) */
+        /* Global Ambient Petal Layer (Main Page Subtle Overlay) */
+        #main-petal-layer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            pointer-events: none;
+            z-index: 900;
+            overflow: hidden;
+        }
+
+        /* Golden Falling Petals - Cover Screen */
         .petal {
             position: absolute;
             top: -10%;
@@ -105,6 +136,17 @@
             z-index: 2;
             box-shadow: 0 2px 8px rgba(230, 190, 90, 0.35);
             animation: fall linear infinite;
+        }
+
+        /* Subtle Low-Opacity Golden Petals - Main Page */
+        .petal-subtle {
+            position: absolute;
+            top: -10%;
+            background: linear-gradient(135deg, #fff3b0, #e6be5a 55%, #b8860b);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.32;
+            pointer-events: none;
+            animation: fallSubtle linear infinite;
         }
 
         @keyframes fall {
@@ -118,6 +160,21 @@
             100% {
                 transform: translateY(115vh) rotate(360deg) translateX(-15px);
                 opacity: 0.1;
+            }
+        }
+
+        @keyframes fallSubtle {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0px);
+                opacity: 0.34;
+            }
+            50% {
+                transform: translateY(55vh) rotate(180deg) translateX(22px);
+                opacity: 0.28;
+            }
+            100% {
+                transform: translateY(115vh) rotate(360deg) translateX(-15px);
+                opacity: 0.05;
             }
         }
 
@@ -171,7 +228,7 @@
             transform: scale(1.03);
         }
 
-        /* 2. Full-Screen Hero Section (Strictly locked to full viewport height) */
+        /* 2. Full-Screen Hero Section */
         .hero-fullscreen {
             position: relative;
             width: 100%;
@@ -206,6 +263,13 @@
             z-index: 2;
             width: 100%;
             max-width: 720px;
+            transition: transform 0.8s ease, opacity 0.8s ease;
+        }
+
+        /* Subtle entrance lift when flash reveals main page */
+        body.no-scroll .hero-inner {
+            opacity: 0;
+            transform: translateY(14px);
         }
 
         .subtitle {
@@ -685,6 +749,12 @@
 
     <button class="music-btn" id="music-toggle" title="Play/Pause Music">🎵</button>
 
+    <!-- Lightweight Golden Flash Effect on Transition -->
+    <div id="flash-overlay"></div>
+
+    <!-- Subtle Low-Opacity Golden Petals Overlay for Main Page -->
+    <div id="main-petal-layer"></div>
+
     <!-- 1. Full-Screen Cover Overlay (Off-White logo.png) -->
     <div id="cover-overlay" class="hero-photo-bg">
         <div class="cover-content">
@@ -693,7 +763,7 @@
         </div>
     </div>
 
-    <!-- 2. Full-Screen Hero Section (Locked 100dvh, Same couple.jpg & Countdown) -->
+    <!-- 2. Full-Screen Hero Section -->
     <section class="hero-fullscreen hero-photo-bg">
         <div class="hero-inner">
             <p class="subtitle">We Are Getting Married</p>
@@ -715,7 +785,7 @@
         </div>
     </section>
 
-    <!-- 3. Full-Screen Collage Section (collage.jpg + Romantic Wordings) -->
+    <!-- 3. Full-Screen Collage Section -->
     <section class="collage-fullscreen">
         <div class="collage-inner">
             <p class="collage-script">Forever Begins Here</p>
@@ -729,7 +799,7 @@
     <!-- Main Invitation Content ("WE" Details Section) -->
     <div class="container">
 
-        <!-- Details Section (Full Names, 5:30 PM - 8:30 PM & RSVP) -->
+        <!-- Details Section -->
         <section class="card">
             <h2 class="invite-heading">WITH LOVE AND JOY</h2>
             <p style="font-style: italic; color: var(--text-muted);">Together with the blessings of our parents,</p>
@@ -812,17 +882,18 @@
     </section>
 
     <script>
-        // Music & Overlay Handling
+        // Music, Flash & Overlay Handling
         const overlay = document.getElementById('cover-overlay');
+        const flashOverlay = document.getElementById('flash-overlay');
+        const mainPetalLayer = document.getElementById('main-petal-layer');
         const openBtn = document.getElementById('open-invitation');
         const music = document.getElementById('bg-music');
         const musicToggle = document.getElementById('music-toggle');
         let isPlaying = false;
 
-        // Golden Falling Petals Generator (Cover Screen Only)
-        let petalInterval;
-
-        function createPetal() {
+        // 1. Cover Screen Golden Petals (Rich)
+        let coverPetalInterval;
+        function createCoverPetal() {
             if (overlay.classList.contains('hidden')) return;
             const petal = document.createElement('div');
             petal.classList.add('petal');
@@ -841,14 +912,48 @@
         }
 
         for (let i = 0; i < 8; i++) {
-            setTimeout(createPetal, i * 250);
+            setTimeout(createCoverPetal, i * 250);
         }
-        petalInterval = setInterval(createPetal, 350);
+        coverPetalInterval = setInterval(createCoverPetal, 350);
 
+        // 2. Main Page Subtle Golden Petals (Low Opacity & Lightweight)
+        function createSubtlePetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal-subtle');
+            
+            const size = Math.random() * 8 + 7 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 5 + 6 + 's';
+            
+            mainPetalLayer.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 11000);
+        }
+
+        // Open Invitation Click -> Flash + Reveal Main Page + Start Subtle Petals
         openBtn.addEventListener('click', () => {
-            overlay.classList.add('hidden');
-            document.body.classList.remove('no-scroll');
-            clearInterval(petalInterval);
+            // Trigger quick warm golden flash
+            flashOverlay.classList.add('active');
+
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                document.body.classList.remove('no-scroll');
+                clearInterval(coverPetalInterval);
+
+                // Fade out flash smoothly
+                flashOverlay.classList.remove('active');
+
+                // Start sparse, low-opacity petals on main page
+                for (let i = 0; i < 4; i++) {
+                    setTimeout(createSubtlePetal, i * 500);
+                }
+                setInterval(createSubtlePetal, 900);
+            }, 150);
+
             music.play().then(() => {
                 isPlaying = true;
                 musicToggle.textContent = '🔊';
