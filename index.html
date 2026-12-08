@@ -68,7 +68,7 @@
             align-items: center;
             justify-content: flex-end;
             text-align: center;
-            padding: 24px 16px 65px;
+            padding: 24px 16px 80px;
             overflow: hidden;
             transition: opacity 0.9s ease, visibility 0.9s ease;
         }
@@ -129,19 +129,19 @@
             max-width: 540px;
         }
 
-        /* Pure White Malayalam PNG Logo with Crisp Drop Shadow */
+        /* Clean Off-White Malayalam PNG Logo (No Drop Shadow, Tight Spacing) */
         .cover-logo {
             width: 86%;
             max-width: 340px;
             height: auto;
-            margin-bottom: 24px;
-            filter: brightness(0) invert(1) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85)) drop-shadow(0 2px 22px rgba(0, 0, 0, 0.65));
+            margin-bottom: 10px;
+            filter: brightness(0) invert(1) sepia(0.18) saturate(1.35) brightness(0.96);
             animation: float 3s ease-in-out infinite;
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
+            50% { transform: translateY(-5px); }
         }
 
         /* Sleek & Compact Open Button */
@@ -149,8 +149,8 @@
             background: rgba(255, 255, 255, 0.16);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.75);
+            color: #faf6f0;
+            border: 1px solid rgba(250, 246, 240, 0.75);
             padding: 10px 24px;
             font-size: 0.78rem;
             font-family: 'Montserrat', sans-serif;
@@ -159,12 +159,12 @@
             text-transform: uppercase;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
             transition: all 0.3s ease;
         }
 
         .open-btn:hover {
-            background: #ffffff;
+            background: #faf6f0;
             color: var(--pink-dark);
             transform: scale(1.03);
         }
@@ -471,7 +471,8 @@
         }
 
         @media (max-width: 600px) {
-            .cover-logo { width: 86%; max-width: 290px; }
+            #cover-overlay { padding-bottom: 72px; }
+            .cover-logo { width: 86%; max-width: 290px; margin-bottom: 8px; }
             .person-title { font-size: 1.5rem; }
             .countdown { gap: 8px; }
             .time-box { min-width: 64px; padding: 10px 8px; }
@@ -491,7 +492,7 @@
 
     <button class="music-btn" id="music-toggle" title="Play/Pause Music">🎵</button>
 
-    <!-- 1. Full-Screen Cover Overlay (White logo.png + Drop Shadow) -->
+    <!-- 1. Full-Screen Cover Overlay (Off-White logo.png, No Drop Shadow) -->
     <div id="cover-overlay" class="hero-photo-bg">
         <div class="cover-content">
             <img src="logo.png" alt="ഗൗതം & ജാസ്മിൻ" class="cover-logo">
