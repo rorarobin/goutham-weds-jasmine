@@ -18,12 +18,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #fffafa;
-            --pink-light: #fdf2f4;
-            --pink-accent: #d48c98;
-            --pink-dark: #a65c68;
-            --text-dark: #2c2526;
-            --text-muted: #66585a;
+            --bg-color: #faf6f2;
+            --brown-light: #f3ebe3;
+            --brown-accent: #9c7a65;
+            --brown-dark: #5c3d2e;
+            --brown-deep: #3e271c;
+            --gold-soft: #e6c89c;
+            --text-dark: #2c211b;
+            --text-muted: #6e5a4f;
         }
 
         * {
@@ -79,9 +81,9 @@
             inset: 0;
             background: linear-gradient(
                 to bottom,
-                rgba(20, 10, 12, 0.22) 0%,
-                rgba(20, 10, 12, 0.35) 55%,
-                rgba(20, 10, 12, 0.82) 100%
+                rgba(24, 15, 10, 0.22) 0%,
+                rgba(24, 15, 10, 0.35) 55%,
+                rgba(24, 15, 10, 0.84) 100%
             );
             z-index: 1;
         }
@@ -165,14 +167,16 @@
 
         .open-btn:hover {
             background: #faf6f0;
-            color: var(--pink-dark);
+            color: var(--brown-dark);
             transform: scale(1.03);
         }
 
-        /* 2. Full-Screen Hero Section (Same exact background photo & position) */
+        /* 2. Full-Screen Hero Section (Strictly locked to full viewport height) */
         .hero-fullscreen {
             position: relative;
             width: 100%;
+            height: 100vh;
+            height: 100dvh;
             min-height: 100dvh;
             display: flex;
             flex-direction: column;
@@ -181,6 +185,7 @@
             text-align: center;
             padding: 40px 20px 55px;
             color: #ffffff;
+            overflow: hidden;
         }
 
         .hero-fullscreen::before {
@@ -189,9 +194,9 @@
             inset: 0;
             background: linear-gradient(
                 to bottom,
-                rgba(20, 10, 12, 0.15) 0%,
-                rgba(20, 10, 12, 0.35) 50%,
-                rgba(20, 10, 12, 0.85) 100%
+                rgba(24, 15, 10, 0.15) 0%,
+                rgba(24, 15, 10, 0.35) 50%,
+                rgba(24, 15, 10, 0.86) 100%
             );
             z-index: 1;
         }
@@ -218,14 +223,14 @@
             color: #ffffff;
             line-height: 1.15;
             margin: 10px 0;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
         }
 
         .couple-names span {
             display: block;
             font-family: 'Great Vibes', cursive;
             font-size: clamp(2.1rem, 5vw, 2.9rem);
-            color: #f8c8d0;
+            color: var(--gold-soft);
             font-weight: 400;
             margin: 2px 0;
         }
@@ -239,13 +244,13 @@
         }
 
         .time-box {
-            background: rgba(255, 255, 255, 0.16);
+            background: rgba(44, 30, 22, 0.35);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             padding: 12px 16px;
             border-radius: 14px;
             min-width: 72px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(230, 200, 156, 0.38);
         }
 
         .time-box h3 {
@@ -269,7 +274,7 @@
             font-size: 0.75rem;
             letter-spacing: 2px;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.82);
             animation: bounce 2s infinite;
         }
 
@@ -284,6 +289,8 @@
         .collage-fullscreen {
             position: relative;
             width: 100%;
+            height: 100vh;
+            height: 100dvh;
             min-height: 100dvh;
             background-image: url('collage.jpg');
             background-size: cover;
@@ -296,6 +303,7 @@
             text-align: center;
             padding: 50px 24px 65px;
             color: #ffffff;
+            overflow: hidden;
         }
 
         .collage-fullscreen::before {
@@ -304,9 +312,9 @@
             inset: 0;
             background: linear-gradient(
                 to bottom,
-                rgba(18, 10, 12, 0.15) 0%,
-                rgba(18, 10, 12, 0.32) 55%,
-                rgba(18, 10, 12, 0.86) 100%
+                rgba(24, 15, 10, 0.15) 0%,
+                rgba(24, 15, 10, 0.32) 55%,
+                rgba(24, 15, 10, 0.88) 100%
             );
             z-index: 1;
         }
@@ -321,7 +329,7 @@
         .collage-script {
             font-family: 'Great Vibes', cursive;
             font-size: clamp(2.1rem, 5.5vw, 3rem);
-            color: #f8c8d0;
+            color: var(--gold-soft);
             margin-bottom: 8px;
             text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
         }
@@ -339,7 +347,7 @@
         .collage-divider {
             width: 60px;
             height: 1px;
-            background: rgba(248, 200, 208, 0.7);
+            background: rgba(230, 200, 156, 0.7);
             margin: 18px auto 0;
         }
 
@@ -351,10 +359,10 @@
             width: 45px;
             height: 45px;
             border-radius: 50%;
-            background: var(--pink-dark);
+            background: var(--brown-dark);
             color: white;
-            border: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            border: 1px solid rgba(230, 200, 156, 0.45);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
             cursor: pointer;
             z-index: 1000;
             font-size: 18px;
@@ -367,18 +375,18 @@
         .container {
             max-width: 800px;
             margin: 0 auto;
-            padding: 35px 20px 40px;
+            padding: 35px 20px 30px;
         }
 
         /* Invitation Details Card */
         .card {
-            background: white;
+            background: #ffffff;
             padding: 40px 25px;
             border-radius: 20px;
             text-align: center;
-            box-shadow: 0 10px 40px rgba(212, 140, 152, 0.12);
-            margin-bottom: 30px;
-            border: 1px solid #f7e1e5;
+            box-shadow: 0 10px 40px rgba(92, 61, 46, 0.1);
+            margin-bottom: 15px;
+            border: 1px solid #eaded2;
         }
 
         .invite-heading {
@@ -386,14 +394,14 @@
             font-size: 1.8rem;
             font-weight: 700;
             letter-spacing: 2px;
-            color: var(--pink-dark);
+            color: var(--brown-dark);
             margin-bottom: 8px;
         }
 
         .script-we {
             font-family: 'Great Vibes', cursive;
             font-size: 2.5rem;
-            color: var(--pink-dark);
+            color: var(--brown-dark);
             margin: 8px 0;
         }
 
@@ -421,15 +429,16 @@
         .divider {
             width: 80px;
             height: 1px;
-            background: var(--pink-accent);
+            background: var(--brown-accent);
             margin: 22px auto;
         }
 
         .event-box {
-            background: var(--pink-light);
+            background: var(--brown-light);
             padding: 25px;
             border-radius: 15px;
             margin: 25px 0;
+            border: 1px solid #e6d8ca;
         }
 
         .event-day {
@@ -446,7 +455,7 @@
             font-size: 1.35rem;
             font-weight: 600;
             letter-spacing: 1px;
-            color: var(--pink-dark);
+            color: var(--brown-dark);
         }
 
         .event-time {
@@ -462,6 +471,7 @@
             font-size: 1.5rem;
             font-weight: 700;
             font-style: italic;
+            color: var(--brown-deep);
             margin-top: 8px;
         }
 
@@ -469,7 +479,7 @@
             display: inline-block;
             margin-top: 15px;
             padding: 10px 24px;
-            background: var(--pink-dark);
+            background: var(--brown-dark);
             color: white;
             text-decoration: none;
             border-radius: 25px;
@@ -480,35 +490,7 @@
         }
 
         .map-btn:hover {
-            background: #8a4652;
-        }
-
-        /* Gallery */
-        .section-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
-            text-align: center;
-            color: var(--pink-dark);
-            margin-bottom: 20px;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-
-        .gallery-grid img {
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            border-radius: 12px;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-
-        .gallery-grid img:hover {
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 12px 25px rgba(166, 92, 104, 0.25);
+            background: var(--brown-deep);
         }
 
         .signoff-names {
@@ -516,7 +498,7 @@
             font-size: 1.35rem;
             font-weight: 700;
             font-style: italic;
-            color: var(--pink-dark);
+            color: var(--brown-dark);
             letter-spacing: 0.5px;
             margin-top: 6px;
             margin-bottom: 14px;
@@ -529,10 +511,157 @@
         }
 
         .rsvp-links a {
-            color: var(--pink-dark);
+            color: var(--brown-dark);
             text-decoration: none;
             font-weight: 600;
             margin: 0 6px;
+        }
+
+        /* =========================================
+           4. FULL-SCREEN HORIZONTAL SLIDER GALLERY
+           ========================================= */
+        .gallery-fullscreen-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background: #180f0a;
+        }
+
+        .gallery-header-overlay {
+            position: absolute;
+            top: 32px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+            padding: 0 20px;
+        }
+
+        .gallery-header-overlay p {
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.82);
+            margin-bottom: 4px;
+        }
+
+        .gallery-header-overlay h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.9rem, 5vw, 2.6rem);
+            font-weight: 700;
+            color: #faf6f0;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .gallery-slider {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .gallery-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-slide {
+            position: relative;
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            scroll-snap-align: start;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        .gallery-slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(24, 15, 10, 0.55) 0%,
+                rgba(24, 15, 10, 0.05) 35%,
+                rgba(24, 15, 10, 0.05) 70%,
+                rgba(24, 15, 10, 0.65) 100%
+            );
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: #ffffff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            z-index: 12;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .slider-arrow:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .slider-arrow.prev { left: 14px; }
+        .slider-arrow.next { right: 14px; }
+
+        .gallery-controls-bottom {
+            position: absolute;
+            bottom: 28px;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .slider-dots {
+            display: flex;
+            gap: 8px;
+            pointer-events: auto;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 22px;
+            border-radius: 10px;
+            background: var(--gold-soft);
+        }
+
+        .swipe-hint {
+            font-size: 0.7rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.8);
         }
 
         @media (max-width: 600px) {
@@ -543,8 +672,7 @@
             .time-box { min-width: 64px; padding: 10px 8px; }
             .time-box h3 { font-size: 1.3rem; }
             .event-date { font-size: 1.15rem; }
-            .gallery-grid { grid-template-columns: 1fr; }
-            .gallery-grid img { height: 280px; }
+            .slider-arrow { width: 34px; height: 34px; font-size: 0.95rem; }
         }
     </style>
 </head>
@@ -565,7 +693,7 @@
         </div>
     </div>
 
-    <!-- 2. Full-Screen Hero Section (Same couple.jpg & Countdown) -->
+    <!-- 2. Full-Screen Hero Section (Locked 100dvh, Same couple.jpg & Countdown) -->
     <section class="hero-fullscreen hero-photo-bg">
         <div class="hero-inner">
             <p class="subtitle">We Are Getting Married</p>
@@ -601,7 +729,7 @@
     <!-- Main Invitation Content ("WE" Details Section) -->
     <div class="container">
 
-        <!-- Details Section (Full Names & RSVP Included) -->
+        <!-- Details Section (Full Names, 5:30 PM - 8:30 PM & RSVP) -->
         <section class="card">
             <h2 class="invite-heading">WITH LOVE AND JOY</h2>
             <p style="font-style: italic; color: var(--text-muted);">Together with the blessings of our parents,</p>
@@ -611,7 +739,7 @@
             <p class="parents-sub">Son of Radhakrishnan P. A. &amp; Ajitha V. P.</p>
             <p class="address">Peramarath House, South Nada Road, Irinjalakuda</p>
 
-            <p style="font-family: 'Great Vibes', cursive; font-size: 1.9rem; color: var(--pink-accent); margin: 8px 0;">and</p>
+            <p style="font-family: 'Great Vibes', cursive; font-size: 1.9rem; color: var(--brown-accent); margin: 8px 0;">and</p>
 
             <h3 class="person-title">JASMINE VARGHESE</h3>
             <p class="parents-sub">Daughter of M. O. Varghese &amp; Lousy Varghese</p>
@@ -629,7 +757,7 @@
             <div class="event-box">
                 <p class="event-day">WEDNESDAY</p>
                 <p class="event-date">30 DECEMBER 2026</p>
-                <p class="event-time">5:30 p.m. - 8:30 p.m.</p>
+                <p class="event-time">5:30 PM - 8:30 PM</p>
                 <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);">at</p>
                 <h3 class="venue-name">MAS CONVENTION CENTRE</h3>
                 <p class="address" style="margin-bottom: 5px;">Nadavarambu, Irinjalakuda.</p>
@@ -653,18 +781,35 @@
             </div>
         </section>
 
-        <!-- Photo Gallery Section -->
-        <section class="card">
-            <h2 class="section-title">Cherished Moments</h2>
-            <div class="gallery-grid">
-                <img src="photo1.jpg" alt="Gallery Photo 1">
-                <img src="photo2.jpg" alt="Gallery Photo 2">
-                <img src="photo3.jpg" alt="Gallery Photo 3">
-                <img src="photo4.jpg" alt="Gallery Photo 4">
-            </div>
-        </section>
-
     </div>
+
+    <!-- 4. Full-Screen Horizontal Slide Gallery ("Cherished Moments") -->
+    <section class="gallery-fullscreen-wrapper">
+        <div class="gallery-header-overlay">
+            <p>Our Gallery</p>
+            <h2>Cherished Moments</h2>
+        </div>
+
+        <button class="slider-arrow prev" id="prev-slide" aria-label="Previous Photo">&#10094;</button>
+        <button class="slider-arrow next" id="next-slide" aria-label="Next Photo">&#10095;</button>
+
+        <div class="gallery-slider" id="gallery-slider">
+            <div class="gallery-slide" style="background-image: url('photo1.jpg');"></div>
+            <div class="gallery-slide" style="background-image: url('photo2.jpg');"></div>
+            <div class="gallery-slide" style="background-image: url('photo3.jpg');"></div>
+            <div class="gallery-slide" style="background-image: url('photo4.jpg');"></div>
+        </div>
+
+        <div class="gallery-controls-bottom">
+            <div class="slider-dots" id="slider-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+                <span class="dot" data-index="3"></span>
+            </div>
+            <p class="swipe-hint">← Swipe to View →</p>
+        </div>
+    </section>
 
     <script>
         // Music & Overlay Handling
@@ -741,6 +886,37 @@
             document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
         }, 1000);
+
+        // Full-Screen Gallery Slider Controls
+        const slider = document.getElementById('gallery-slider');
+        const dots = document.querySelectorAll('.dot');
+        const prevBtn = document.getElementById('prev-slide');
+        const nextBtn = document.getElementById('next-slide');
+
+        function updateDots() {
+            const slideWidth = slider.clientWidth;
+            const currentIndex = Math.round(slider.scrollLeft / slideWidth);
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentIndex);
+            });
+        }
+
+        slider.addEventListener('scroll', updateDots);
+
+        prevBtn.addEventListener('click', () => {
+            slider.scrollBy({ left: -slider.clientWidth, behavior: 'smooth' });
+        });
+
+        nextBtn.addEventListener('click', () => {
+            slider.scrollBy({ left: slider.clientWidth, behavior: 'smooth' });
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.getAttribute('data-index'));
+                slider.scrollTo({ left: index * slider.clientWidth, behavior: 'smooth' });
+            });
+        });
     </script>
 </body>
 </html>
