@@ -128,14 +128,13 @@
             max-width: 500px;
         }
 
-        /* Black-on-White logo.jpg converted cleanly to White Transparent */
+        /* Transparent White Malayalam PNG Logo */
         .cover-logo {
             max-width: 260px;
             width: 72%;
             height: auto;
             margin-bottom: 20px;
-            filter: invert(1) contrast(1.15);
-            mix-blend-mode: screen;
+            filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.55));
             animation: float 3s ease-in-out infinite;
         }
 
@@ -491,10 +490,10 @@
 
     <button class="music-btn" id="music-toggle" title="Play/Pause Music">🎵</button>
 
-    <!-- 1. Full-Screen Cover Overlay (Uses logo.jpg inverted to white) -->
+    <!-- 1. Full-Screen Cover Overlay (Transparent White logo.png) -->
     <div id="cover-overlay" class="hero-photo-bg">
         <div class="cover-content">
-            <img src="logo.jpg" alt="ഗൗതം & ജാസ്മിൻ" class="cover-logo">
+            <img src="logo.png" alt="ഗൗതം & ജാസ്മിൻ" class="cover-logo">
             <button class="open-btn" id="open-invitation">View Invitation</button>
         </div>
     </div>
