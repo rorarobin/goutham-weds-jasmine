@@ -240,7 +240,7 @@
             transform: scale(1.03);
         }
 
-        /* 2. Full-Screen Hero Section with Subtle Cinematic Zoom Reveal */
+        /* 2. Full-Screen Hero Section */
         .hero-fullscreen {
             position: relative;
             width: 100%;
@@ -602,9 +602,9 @@
         }
 
         /* =========================================
-           4. FULL-SCREEN HORIZONTAL SLIDER GALLERY
+           4. SINGLE-IMAGE PING-PONG PANORAMA GALLERY
            ========================================= */
-        .gallery-fullscreen-wrapper {
+        .panorama-section {
             position: relative;
             width: 100%;
             height: 100vh;
@@ -613,139 +613,112 @@
             background: #180f0a;
         }
 
-        .gallery-header-overlay {
-            position: absolute;
-            top: 32px;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            z-index: 10;
-            pointer-events: none;
-            padding: 0 20px;
-        }
-
-        .gallery-header-overlay p {
-            font-size: 0.72rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.82);
-            margin-bottom: 4px;
-        }
-
-        .gallery-header-overlay h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(1.9rem, 5vw, 2.6rem);
-            font-weight: 700;
-            color: #faf6f0;
-            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.6);
-        }
-
-        .gallery-slider {
-            display: flex;
-            width: 100%;
-            height: 100%;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-
-        .gallery-slider::-webkit-scrollbar {
-            display: none;
-        }
-
-        .gallery-slide {
-            position: relative;
-            flex: 0 0 100%;
-            width: 100%;
-            height: 100%;
-            scroll-snap-align: start;
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-        }
-
-        .gallery-slide::before {
+        .panorama-section::before {
             content: '';
             position: absolute;
             inset: 0;
             background: linear-gradient(
                 to bottom,
-                rgba(24, 15, 10, 0.55) 0%,
-                rgba(24, 15, 10, 0.05) 35%,
-                rgba(24, 15, 10, 0.05) 70%,
-                rgba(24, 15, 10, 0.65) 100%
+                rgba(24, 15, 10, 0.78) 0%,
+                rgba(24, 15, 10, 0.12) 34%,
+                rgba(24, 15, 10, 0.08) 70%,
+                rgba(24, 15, 10, 0.78) 100%
             );
+            z-index: 2;
+            pointer-events: none;
         }
 
-        .slider-arrow {
+        .panorama-header {
             position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            color: #ffffff;
-            font-size: 1.1rem;
-            cursor: pointer;
-            z-index: 12;
+            top: 34px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            z-index: 3;
+            pointer-events: none;
+            padding: 0 22px;
+        }
+
+        .panorama-header .tag {
+            font-size: 0.72rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+            margin-bottom: 4px;
+        }
+
+        .panorama-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5.5vw, 2.8rem);
+            font-weight: 700;
+            color: #faf6f0;
+            line-height: 1.15;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.65);
+        }
+
+        .panorama-header .sub-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.08rem, 3.4vw, 1.35rem);
+            font-style: italic;
+            font-weight: 500;
+            color: rgba(250, 246, 240, 0.92);
+            margin-top: 8px;
+            line-height: 1.4;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+        }
+
+        .panorama-track {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.3s ease;
+            width: max-content;
+            height: 100%;
+            will-change: transform;
+            animation: pingPongPan 22s ease-in-out infinite alternate;
         }
 
-        .slider-arrow:hover {
-            background: rgba(255, 255, 255, 0.35);
+        /* Pause gently if user holds/hovers on photo */
+        .panorama-section:hover .panorama-track,
+        .panorama-section:active .panorama-track {
+            animation-play-state: paused;
         }
 
-        .slider-arrow.prev { left: 14px; }
-        .slider-arrow.next { right: 14px; }
+        .panorama-track img {
+            height: 100%;
+            width: auto;
+            max-width: none;
+            flex-shrink: 0;
+            display: block;
+            object-fit: cover;
+        }
 
-        .gallery-controls-bottom {
+        /* Moves smoothly from left edge to right edge of gallery-strip.jpg and back */
+        @keyframes pingPongPan {
+            0%, 4% {
+                transform: translate3d(0, 0, 0);
+            }
+            96%, 100% {
+                transform: translate3d(calc(-100% + 100vw), 0, 0);
+            }
+        }
+
+        .panorama-footer {
             position: absolute;
             bottom: 28px;
             left: 0;
             width: 100%;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
+            text-align: center;
+            z-index: 3;
             pointer-events: none;
+            padding: 0 20px;
         }
 
-        .slider-dots {
-            display: flex;
-            gap: 8px;
-            pointer-events: auto;
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.4);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .dot.active {
-            width: 22px;
-            border-radius: 10px;
-            background: var(--gold-soft);
-        }
-
-        .swipe-hint {
-            font-size: 0.7rem;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.8);
+        .panorama-footer p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: rgba(250, 246, 240, 0.88);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
         }
 
         @media (max-width: 600px) {
@@ -756,7 +729,7 @@
             .time-box { min-width: 64px; padding: 10px 8px; }
             .time-box h3 { font-size: 1.3rem; }
             .event-date { font-size: 1.15rem; }
-            .slider-arrow { width: 34px; height: 34px; font-size: 0.95rem; }
+            .panorama-track { animation-duration: 18s; }
         }
     </style>
 </head>
@@ -772,7 +745,7 @@
     <!-- Subtle Low-Opacity Golden Petals Overlay for Main Page -->
     <div id="main-petal-layer"></div>
 
-    <!-- 1. Full-Screen Cover Overlay (Smooth Fade-In Logo + Button) -->
+    <!-- 1. Full-Screen Cover Overlay -->
     <div id="cover-overlay" class="hero-photo-bg">
         <div class="cover-content">
             <img src="logo.png" alt="ഗൗതം & ജാസ്മിൻ" class="cover-logo">
@@ -780,7 +753,7 @@
         </div>
     </div>
 
-    <!-- 2. Full-Screen Hero Section (Cinematic Fade & Subtle Zoom Reveal) -->
+    <!-- 2. Full-Screen Hero Section -->
     <section class="hero-fullscreen hero-photo-bg">
         <div class="hero-inner">
             <p class="subtitle">We Are Getting Married</p>
@@ -870,31 +843,20 @@
 
     </div>
 
-    <!-- 4. Full-Screen Horizontal Slide Gallery ("Cherished Moments") -->
-    <section class="gallery-fullscreen-wrapper">
-        <div class="gallery-header-overlay">
-            <p>Our Gallery</p>
+    <!-- 4. Single-Image Smooth Ping-Pong Gallery ("Cherished Moments" + Sub-Quote) -->
+    <section class="panorama-section">
+        <div class="panorama-header">
+            <p class="tag">Our Gallery</p>
             <h2>Cherished Moments</h2>
+            <p class="sub-quote">“Every glance, every smile, a timeless chapter of our love story.”</p>
         </div>
 
-        <button class="slider-arrow prev" id="prev-slide" aria-label="Previous Photo">&#10094;</button>
-        <button class="slider-arrow next" id="next-slide" aria-label="Next Photo">&#10095;</button>
-
-        <div class="gallery-slider" id="gallery-slider">
-            <div class="gallery-slide" style="background-image: url('photo1.jpg');"></div>
-            <div class="gallery-slide" style="background-image: url('photo2.jpg');"></div>
-            <div class="gallery-slide" style="background-image: url('photo3.jpg');"></div>
-            <div class="gallery-slide" style="background-image: url('photo4.jpg');"></div>
+        <div class="panorama-track">
+            <img src="gallery-strip.jpg" alt="Cherished Moments">
         </div>
 
-        <div class="gallery-controls-bottom">
-            <div class="slider-dots" id="slider-dots">
-                <span class="dot active" data-index="0"></span>
-                <span class="dot" data-index="1"></span>
-                <span class="dot" data-index="2"></span>
-                <span class="dot" data-index="3"></span>
-            </div>
-            <p class="swipe-hint">← Swipe to View →</p>
+        <div class="panorama-footer">
+            <p>Goutham &amp; Jasmine • 30.12.2026</p>
         </div>
     </section>
 
@@ -932,7 +894,7 @@
         }
         coverPetalInterval = setInterval(createCoverPetal, 350);
 
-        // 2. Main Page Subtle Golden Petals (Low Opacity & Lightweight)
+        // 2. Main Page Subtle Golden Petals
         function createSubtlePetal() {
             const petal = document.createElement('div');
             petal.classList.add('petal-subtle');
@@ -950,13 +912,12 @@
             }, 11000);
         }
 
-        // Open Invitation Click -> Smooth Cinematic Fade-Out + Hero Lift & Subtle Zoom
+        // Open Invitation Click
         openBtn.addEventListener('click', () => {
             overlay.classList.add('hidden');
             document.body.classList.remove('no-scroll');
             clearInterval(coverPetalInterval);
 
-            // Start sparse, low-opacity petals on main page
             for (let i = 0; i < 4; i++) {
                 setTimeout(createSubtlePetal, i * 500);
             }
@@ -999,37 +960,6 @@
             document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
         }, 1000);
-
-        // Full-Screen Gallery Slider Controls
-        const slider = document.getElementById('gallery-slider');
-        const dots = document.querySelectorAll('.dot');
-        const prevBtn = document.getElementById('prev-slide');
-        const nextBtn = document.getElementById('next-slide');
-
-        function updateDots() {
-            const slideWidth = slider.clientWidth;
-            const currentIndex = Math.round(slider.scrollLeft / slideWidth);
-            dots.forEach((dot, idx) => {
-                dot.classList.toggle('active', idx === currentIndex);
-            });
-        }
-
-        slider.addEventListener('scroll', updateDots);
-
-        prevBtn.addEventListener('click', () => {
-            slider.scrollBy({ left: -slider.clientWidth, behavior: 'smooth' });
-        });
-
-        nextBtn.addEventListener('click', () => {
-            slider.scrollBy({ left: slider.clientWidth, behavior: 'smooth' });
-        });
-
-        dots.forEach(dot => {
-            dot.addEventListener('click', () => {
-                const index = parseInt(dot.getAttribute('data-index'));
-                slider.scrollTo({ left: index * slider.clientWidth, behavior: 'smooth' });
-            });
-        });
     </script>
 </body>
 </html>
