@@ -58,26 +58,6 @@
             background-repeat: no-repeat;
         }
 
-        /* Lightweight Golden Flash Transition Overlay */
-        #flash-overlay {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100dvh;
-            background: radial-gradient(circle, rgba(255, 248, 225, 0.92) 0%, rgba(235, 198, 115, 0.78) 100%);
-            z-index: 10000;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.45s ease-out, visibility 0.45s ease-out;
-        }
-
-        #flash-overlay.active {
-            opacity: 1;
-            visibility: visible;
-            transition: opacity 0.14s ease-in;
-        }
-
         /* 1. Front Cover Overlay */
         #cover-overlay {
             position: fixed;
@@ -92,7 +72,7 @@
             text-align: center;
             padding: 24px 16px 80px;
             overflow: hidden;
-            transition: opacity 0.75s ease, visibility 0.75s ease;
+            transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.1s ease;
         }
 
         #cover-overlay::before {
@@ -112,6 +92,11 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
+        }
+
+        #cover-overlay.hidden .cover-content {
+            transform: translateY(-22px) scale(0.97);
+            opacity: 0;
         }
 
         /* Global Ambient Petal Layer (Main Page Subtle Overlay) */
@@ -186,16 +171,30 @@
             align-items: center;
             width: 100%;
             max-width: 540px;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
         }
 
-        /* Clean Off-White Malayalam PNG Logo */
+        /* Starting Smooth Fade-In + Gentle Float for Malayalam PNG Logo */
         .cover-logo {
             width: 86%;
             max-width: 340px;
             height: auto;
             margin-bottom: 10px;
+            opacity: 0;
             filter: brightness(0) invert(1) sepia(0.18) saturate(1.35) brightness(0.96);
-            animation: float 3s ease-in-out infinite;
+            animation: logoFadeIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards,
+                       float 3.5s ease-in-out 1.6s infinite;
+        }
+
+        @keyframes logoFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         @keyframes float {
@@ -203,7 +202,7 @@
             50% { transform: translateY(-5px); }
         }
 
-        /* Sleek & Compact Open Button */
+        /* Sleek Open Button with Staggered Fade-In */
         .open-btn {
             background: rgba(255, 255, 255, 0.16);
             backdrop-filter: blur(8px);
@@ -219,7 +218,20 @@
             border-radius: 50px;
             cursor: pointer;
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-            transition: all 0.3s ease;
+            opacity: 0;
+            animation: btnFadeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        @keyframes btnFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .open-btn:hover {
@@ -228,7 +240,7 @@
             transform: scale(1.03);
         }
 
-        /* 2. Full-Screen Hero Section */
+        /* 2. Full-Screen Hero Section with Subtle Cinematic Zoom Reveal */
         .hero-fullscreen {
             position: relative;
             width: 100%;
@@ -243,6 +255,12 @@
             padding: 40px 20px 55px;
             color: #ffffff;
             overflow: hidden;
+            transform: scale(1);
+            transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body.no-scroll .hero-fullscreen {
+            transform: scale(1.05);
         }
 
         .hero-fullscreen::before {
@@ -263,13 +281,15 @@
             z-index: 2;
             width: 100%;
             max-width: 720px;
-            transition: transform 0.8s ease, opacity 0.8s ease;
+            opacity: 1;
+            transform: translateY(0);
+            transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+                        opacity 1.1s ease 0.25s;
         }
 
-        /* Subtle entrance lift when flash reveals main page */
         body.no-scroll .hero-inner {
             opacity: 0;
-            transform: translateY(14px);
+            transform: translateY(24px);
         }
 
         .subtitle {
@@ -749,13 +769,10 @@
 
     <button class="music-btn" id="music-toggle" title="Play/Pause Music">🎵</button>
 
-    <!-- Lightweight Golden Flash Effect on Transition -->
-    <div id="flash-overlay"></div>
-
     <!-- Subtle Low-Opacity Golden Petals Overlay for Main Page -->
     <div id="main-petal-layer"></div>
 
-    <!-- 1. Full-Screen Cover Overlay (Off-White logo.png) -->
+    <!-- 1. Full-Screen Cover Overlay (Smooth Fade-In Logo + Button) -->
     <div id="cover-overlay" class="hero-photo-bg">
         <div class="cover-content">
             <img src="logo.png" alt="ഗൗതം & ജാസ്മിൻ" class="cover-logo">
@@ -763,7 +780,7 @@
         </div>
     </div>
 
-    <!-- 2. Full-Screen Hero Section -->
+    <!-- 2. Full-Screen Hero Section (Cinematic Fade & Subtle Zoom Reveal) -->
     <section class="hero-fullscreen hero-photo-bg">
         <div class="hero-inner">
             <p class="subtitle">We Are Getting Married</p>
@@ -882,9 +899,8 @@
     </section>
 
     <script>
-        // Music, Flash & Overlay Handling
+        // Music & Overlay Handling
         const overlay = document.getElementById('cover-overlay');
-        const flashOverlay = document.getElementById('flash-overlay');
         const mainPetalLayer = document.getElementById('main-petal-layer');
         const openBtn = document.getElementById('open-invitation');
         const music = document.getElementById('bg-music');
@@ -934,25 +950,17 @@
             }, 11000);
         }
 
-        // Open Invitation Click -> Flash + Reveal Main Page + Start Subtle Petals
+        // Open Invitation Click -> Smooth Cinematic Fade-Out + Hero Lift & Subtle Zoom
         openBtn.addEventListener('click', () => {
-            // Trigger quick warm golden flash
-            flashOverlay.classList.add('active');
+            overlay.classList.add('hidden');
+            document.body.classList.remove('no-scroll');
+            clearInterval(coverPetalInterval);
 
-            setTimeout(() => {
-                overlay.classList.add('hidden');
-                document.body.classList.remove('no-scroll');
-                clearInterval(coverPetalInterval);
-
-                // Fade out flash smoothly
-                flashOverlay.classList.remove('active');
-
-                // Start sparse, low-opacity petals on main page
-                for (let i = 0; i < 4; i++) {
-                    setTimeout(createSubtlePetal, i * 500);
-                }
-                setInterval(createSubtlePetal, 900);
-            }, 150);
+            // Start sparse, low-opacity petals on main page
+            for (let i = 0; i < 4; i++) {
+                setTimeout(createSubtlePetal, i * 500);
+            }
+            setInterval(createSubtlePetal, 900);
 
             music.play().then(() => {
                 isPlaying = true;
